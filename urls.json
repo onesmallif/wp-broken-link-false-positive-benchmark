@@ -1,0 +1,146 @@
+{
+  "name": "wp-broken-link-false-positive-stress-corpus-v1.1",
+  "description": "Curated 20-URL stress test spanning WAF/bot-walled public organization pages, HEAD-restricted retail pages, standard live/redirect pages, and durable 404/410/NXDOMAIN dead controls. Intentionally concentrates WAF-protected hosts; not a random web sample.",
+  "urls": [
+    {
+      "id": "waf_linkedin_learning",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public organizational landing page verified in desktop browser (2026-12-19)",
+      "url": "https://www.linkedin.com/learning/"
+    },
+    {
+      "id": "waf_linkedin_company",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public organization page verified in desktop browser (2026-12-19)",
+      "url": "https://www.linkedin.com/company/wordpress/"
+    },
+    {
+      "id": "waf_amazon_product",
+      "category": "head_rejected_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public product listing verified live in browser and via Range GET HTTP 200 (2026-12-19)",
+      "url": "https://www.amazon.com/dp/B09G9FPHY6"
+    },
+    {
+      "id": "waf_amazon_help",
+      "category": "head_rejected_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon Customer Service portal verified live in browser and via Range GET HTTP 200 (2026-12-19)",
+      "url": "https://www.amazon.com/gp/help/customer/display.html"
+    },
+    {
+      "id": "waf_cloudflare_blog",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Cloudflare corporate blog verified live in browser (2026-12-19)",
+      "url": "https://blog.cloudflare.com/"
+    },
+    {
+      "id": "waf_g2_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public G2 homepage verified live in desktop browser; edge WAF blocks non-browser probes (2026-12-19)",
+      "url": "https://www.g2.com/"
+    },
+    {
+      "id": "waf_reddit_wp",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public r/Wordpress community page verified live in signed-in browser; anonymous automated probes blocked (2026-12-19)",
+      "url": "https://www.reddit.com/r/Wordpress/"
+    },
+    {
+      "id": "waf_medium_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Medium homepage verified live in desktop browser; Cloudflare challenges non-browser probes (2026-12-19)",
+      "url": "https://medium.com/"
+    },
+    {
+      "id": "waf_indeed_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Indeed homepage verified live in desktop browser; edge WAF blocks automated probes (2026-12-19)",
+      "url": "https://www.indeed.com/"
+    },
+    {
+      "id": "waf_glassdoor_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Glassdoor homepage verified live in desktop browser; edge WAF blocks automated probes (2026-12-19)",
+      "url": "https://www.glassdoor.com/"
+    },
+    {
+      "id": "live_wporg_linkgauge",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "WordPress.org plugin directory page verified live HTTP 200 (2026-12-19)",
+      "url": "https://wordpress.org/plugins/linkgauge/"
+    },
+    {
+      "id": "live_linkgauge_site",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Maintainer documentation site verified live HTTP 200 (2026-12-19)",
+      "url": "https://linkgauge.onesmallif.com/"
+    },
+    {
+      "id": "live_redirect_wp",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP-to-HTTPS canonical redirect to wordpress.org verified HTTP 301 -> 200 (2026-12-19)",
+      "url": "http://wordpress.org/"
+    },
+    {
+      "id": "live_wikipedia_404",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Wikipedia article verified live HTTP 200 (2026-12-19)",
+      "url": "https://en.wikipedia.org/wiki/HTTP_404"
+    },
+    {
+      "id": "live_github_wordpress",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public WordPress GitHub mirror verified live HTTP 200 (2026-12-19)",
+      "url": "https://github.com/WordPress/WordPress"
+    },
+    {
+      "id": "dead_httpbingo_404",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 404 test endpoint",
+      "url": "https://httpbingo.org/status/404"
+    },
+    {
+      "id": "dead_httpbingo_410",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 410 Gone test endpoint",
+      "url": "https://httpbingo.org/status/410"
+    },
+    {
+      "id": "dead_github_404",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent GitHub organization/repo returning HTTP 404",
+      "url": "https://github.com/nonexistent-benchmark-org-404/nonexistent-repo-404"
+    },
+    {
+      "id": "dead_linkgauge_404",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent route on maintainer domain returning HTTP 404",
+      "url": "https://linkgauge.onesmallif.com/nonexistent-benchmark-404"
+    },
+    {
+      "id": "dead_nxdomain",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "RFC 2606 reserved .invalid TLD guaranteed NXDOMAIN",
+      "url": "https://nonexistent-benchmark-host-404.invalid/"
+    }
+  ]
+}

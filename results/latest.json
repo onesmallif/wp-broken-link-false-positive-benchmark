@@ -1,0 +1,988 @@
+{
+  "schema_version": "1.1.0",
+  "run_at_utc": "2026-12-19T23:57:55Z",
+  "corpus_name": "wp-broken-link-false-positive-stress-corpus-v1.1",
+  "config": {
+    "user_agent": "WPLinkProbeBenchmark/1.0 (+https://linkgauge.onesmallif.com/)",
+    "identical_ua_for_both_tracks": true,
+    "timeout_seconds": 8.0,
+    "recheck_delay_seconds": 1.0,
+    "max_redirects": 10,
+    "python_version": "3.12.16",
+    "os_family": "Darwin"
+  },
+  "summary": {
+    "total_urls": 20,
+    "live_urls": 15,
+    "dead_urls": 5,
+    "naive_head_false_positives": 7,
+    "naive_head_false_positive_rate_pct": 46.67,
+    "three_state_false_positives": 0,
+    "three_state_false_positive_rate_pct": 0.0,
+    "three_state_quarantined_bot_blocks": 5,
+    "three_state_recovered_via_range_get": 2,
+    "three_state_live_transport_errors": 0,
+    "naive_head_dead_recall_pct": 100.0,
+    "three_state_dead_recall_pct": 100.0
+  },
+  "results": [
+    {
+      "id": "waf_linkedin_learning",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public organizational landing page verified in desktop browser (2026-12-19)",
+      "url": "https://www.linkedin.com/learning/",
+      "naive_head": {
+        "verdict": "working",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 200,
+          "final_url": "https://www.linkedin.com/learning/",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "",
+          "elapsed_ms": 1951
+        }
+      },
+      "three_state": {
+        "verdict": "working",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 200,
+            "final_url": "https://www.linkedin.com/learning/",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "",
+            "elapsed_ms": 1243
+          }
+        ]
+      }
+    },
+    {
+      "id": "waf_linkedin_company",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public organization page verified in desktop browser (2026-12-19)",
+      "url": "https://www.linkedin.com/company/wordpress/",
+      "naive_head": {
+        "verdict": "working",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 200,
+          "final_url": "https://www.linkedin.com/company/wordpress/",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "",
+          "elapsed_ms": 1793
+        }
+      },
+      "three_state": {
+        "verdict": "working",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 200,
+            "final_url": "https://www.linkedin.com/company/wordpress/",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "",
+            "elapsed_ms": 1440
+          }
+        ]
+      }
+    },
+    {
+      "id": "waf_amazon_product",
+      "category": "head_rejected_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public product listing verified live in browser and via Range GET HTTP 200 (2026-12-19)",
+      "url": "https://www.amazon.com/dp/B09G9FPHY6",
+      "naive_head": {
+        "verdict": "broken",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 405,
+          "final_url": "https://www.amazon.com/dp/B09G9FPHY6",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "HTTP 405",
+          "elapsed_ms": 1221
+        }
+      },
+      "three_state": {
+        "verdict": "working",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 405,
+            "final_url": "https://www.amazon.com/dp/B09G9FPHY6",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 405",
+            "elapsed_ms": 995
+          },
+          {
+            "method": "GET",
+            "used_range_header": true,
+            "status": 200,
+            "final_url": "https://www.amazon.com/dp/B09G9FPHY6",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "",
+            "elapsed_ms": 1071
+          }
+        ]
+      }
+    },
+    {
+      "id": "waf_amazon_help",
+      "category": "head_rejected_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon Customer Service portal verified live in browser and via Range GET HTTP 200 (2026-12-19)",
+      "url": "https://www.amazon.com/gp/help/customer/display.html",
+      "naive_head": {
+        "verdict": "broken",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 405,
+          "final_url": "https://www.amazon.com/gp/help/customer/display.html",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "HTTP 405",
+          "elapsed_ms": 880
+        }
+      },
+      "three_state": {
+        "verdict": "working",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 405,
+            "final_url": "https://www.amazon.com/gp/help/customer/display.html",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 405",
+            "elapsed_ms": 912
+          },
+          {
+            "method": "GET",
+            "used_range_header": true,
+            "status": 200,
+            "final_url": "https://www.amazon.com/gp/help/customer/display.html",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "",
+            "elapsed_ms": 1163
+          }
+        ]
+      }
+    },
+    {
+      "id": "waf_cloudflare_blog",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Cloudflare corporate blog verified live in browser (2026-12-19)",
+      "url": "https://blog.cloudflare.com/",
+      "naive_head": {
+        "verdict": "working",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 200,
+          "final_url": "https://blog.cloudflare.com/",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "",
+          "elapsed_ms": 1012
+        }
+      },
+      "three_state": {
+        "verdict": "working",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 200,
+            "final_url": "https://blog.cloudflare.com/",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "",
+            "elapsed_ms": 962
+          }
+        ]
+      }
+    },
+    {
+      "id": "waf_g2_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public G2 homepage verified live in desktop browser; edge WAF blocks non-browser probes (2026-12-19)",
+      "url": "https://www.g2.com/",
+      "naive_head": {
+        "verdict": "broken",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 403,
+          "final_url": "https://www.g2.com/",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "HTTP 403",
+          "elapsed_ms": 1054
+        }
+      },
+      "three_state": {
+        "verdict": "bot_blocked",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 403,
+            "final_url": "https://www.g2.com/",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 403",
+            "elapsed_ms": 1054
+          },
+          {
+            "method": "GET",
+            "used_range_header": true,
+            "status": 403,
+            "final_url": "https://www.g2.com/",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 403",
+            "elapsed_ms": 1588
+          }
+        ]
+      }
+    },
+    {
+      "id": "waf_reddit_wp",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public r/Wordpress community page verified live in signed-in browser; anonymous automated probes blocked (2026-12-19)",
+      "url": "https://www.reddit.com/r/Wordpress/",
+      "naive_head": {
+        "verdict": "broken",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 403,
+          "final_url": "https://www.reddit.com/r/Wordpress/",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "HTTP 403",
+          "elapsed_ms": 1028
+        }
+      },
+      "three_state": {
+        "verdict": "bot_blocked",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 403,
+            "final_url": "https://www.reddit.com/r/Wordpress/",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 403",
+            "elapsed_ms": 1038
+          },
+          {
+            "method": "GET",
+            "used_range_header": true,
+            "status": 403,
+            "final_url": "https://www.reddit.com/r/Wordpress/",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 403",
+            "elapsed_ms": 792
+          }
+        ]
+      }
+    },
+    {
+      "id": "waf_medium_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Medium homepage verified live in desktop browser; Cloudflare challenges non-browser probes (2026-12-19)",
+      "url": "https://medium.com/",
+      "naive_head": {
+        "verdict": "broken",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 403,
+          "final_url": "https://medium.com/",
+          "redirect_count": 0,
+          "cf_mitigated": "challenge",
+          "error_kind": "",
+          "error": "HTTP 403",
+          "elapsed_ms": 1043
+        }
+      },
+      "three_state": {
+        "verdict": "bot_blocked",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 403,
+            "final_url": "https://medium.com/",
+            "redirect_count": 0,
+            "cf_mitigated": "challenge",
+            "error_kind": "",
+            "error": "HTTP 403",
+            "elapsed_ms": 908
+          },
+          {
+            "method": "GET",
+            "used_range_header": true,
+            "status": 403,
+            "final_url": "https://medium.com/",
+            "redirect_count": 0,
+            "cf_mitigated": "challenge",
+            "error_kind": "",
+            "error": "HTTP 403",
+            "elapsed_ms": 818
+          }
+        ]
+      }
+    },
+    {
+      "id": "waf_indeed_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Indeed homepage verified live in desktop browser; edge WAF blocks automated probes (2026-12-19)",
+      "url": "https://www.indeed.com/",
+      "naive_head": {
+        "verdict": "broken",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 403,
+          "final_url": "https://www.indeed.com/",
+          "redirect_count": 0,
+          "cf_mitigated": "challenge",
+          "error_kind": "",
+          "error": "HTTP 403",
+          "elapsed_ms": 1464
+        }
+      },
+      "three_state": {
+        "verdict": "bot_blocked",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 403,
+            "final_url": "https://www.indeed.com/",
+            "redirect_count": 0,
+            "cf_mitigated": "challenge",
+            "error_kind": "",
+            "error": "HTTP 403",
+            "elapsed_ms": 1346
+          },
+          {
+            "method": "GET",
+            "used_range_header": true,
+            "status": 403,
+            "final_url": "https://www.indeed.com/",
+            "redirect_count": 0,
+            "cf_mitigated": "challenge",
+            "error_kind": "",
+            "error": "HTTP 403",
+            "elapsed_ms": 1032
+          }
+        ]
+      }
+    },
+    {
+      "id": "waf_glassdoor_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Glassdoor homepage verified live in desktop browser; edge WAF blocks automated probes (2026-12-19)",
+      "url": "https://www.glassdoor.com/",
+      "naive_head": {
+        "verdict": "broken",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 403,
+          "final_url": "https://www.glassdoor.com/",
+          "redirect_count": 0,
+          "cf_mitigated": "challenge",
+          "error_kind": "",
+          "error": "HTTP 403",
+          "elapsed_ms": 1038
+        }
+      },
+      "three_state": {
+        "verdict": "bot_blocked",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 403,
+            "final_url": "https://www.glassdoor.com/",
+            "redirect_count": 0,
+            "cf_mitigated": "challenge",
+            "error_kind": "",
+            "error": "HTTP 403",
+            "elapsed_ms": 909
+          },
+          {
+            "method": "GET",
+            "used_range_header": true,
+            "status": 403,
+            "final_url": "https://www.glassdoor.com/",
+            "redirect_count": 0,
+            "cf_mitigated": "challenge",
+            "error_kind": "",
+            "error": "HTTP 403",
+            "elapsed_ms": 1130
+          }
+        ]
+      }
+    },
+    {
+      "id": "live_wporg_linkgauge",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "WordPress.org plugin directory page verified live HTTP 200 (2026-12-19)",
+      "url": "https://wordpress.org/plugins/linkgauge/",
+      "naive_head": {
+        "verdict": "working",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 200,
+          "final_url": "https://wordpress.org/plugins/linkgauge/",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "",
+          "elapsed_ms": 1172
+        }
+      },
+      "three_state": {
+        "verdict": "working",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 200,
+            "final_url": "https://wordpress.org/plugins/linkgauge/",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "",
+            "elapsed_ms": 1013
+          }
+        ]
+      }
+    },
+    {
+      "id": "live_linkgauge_site",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Maintainer documentation site verified live HTTP 200 (2026-12-19)",
+      "url": "https://linkgauge.onesmallif.com/",
+      "naive_head": {
+        "verdict": "working",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 200,
+          "final_url": "https://linkgauge.onesmallif.com/",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "",
+          "elapsed_ms": 1081
+        }
+      },
+      "three_state": {
+        "verdict": "working",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 200,
+            "final_url": "https://linkgauge.onesmallif.com/",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "",
+            "elapsed_ms": 935
+          }
+        ]
+      }
+    },
+    {
+      "id": "live_redirect_wp",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP-to-HTTPS canonical redirect to wordpress.org verified HTTP 301 -> 200 (2026-12-19)",
+      "url": "http://wordpress.org/",
+      "naive_head": {
+        "verdict": "working",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 200,
+          "final_url": "https://wordpress.org/",
+          "redirect_count": 1,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "",
+          "elapsed_ms": 1744
+        }
+      },
+      "three_state": {
+        "verdict": "working_redirect",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 200,
+            "final_url": "https://wordpress.org/",
+            "redirect_count": 1,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "",
+            "elapsed_ms": 1925
+          }
+        ]
+      }
+    },
+    {
+      "id": "live_wikipedia_404",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Wikipedia article verified live HTTP 200 (2026-12-19)",
+      "url": "https://en.wikipedia.org/wiki/HTTP_404",
+      "naive_head": {
+        "verdict": "working",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 200,
+          "final_url": "https://en.wikipedia.org/wiki/HTTP_404",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "",
+          "elapsed_ms": 1072
+        }
+      },
+      "three_state": {
+        "verdict": "working",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 200,
+            "final_url": "https://en.wikipedia.org/wiki/HTTP_404",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "",
+            "elapsed_ms": 866
+          }
+        ]
+      }
+    },
+    {
+      "id": "live_github_wordpress",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public WordPress GitHub mirror verified live HTTP 200 (2026-12-19)",
+      "url": "https://github.com/WordPress/WordPress",
+      "naive_head": {
+        "verdict": "working",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 200,
+          "final_url": "https://github.com/WordPress/WordPress",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "",
+          "elapsed_ms": 1618
+        }
+      },
+      "three_state": {
+        "verdict": "working",
+        "checks": 1,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 200,
+            "final_url": "https://github.com/WordPress/WordPress",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "",
+            "elapsed_ms": 854
+          }
+        ]
+      }
+    },
+    {
+      "id": "dead_httpbingo_404",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 404 test endpoint",
+      "url": "https://httpbingo.org/status/404",
+      "naive_head": {
+        "verdict": "broken",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 404,
+          "final_url": "https://httpbingo.org/status/404",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "HTTP 404",
+          "elapsed_ms": 889
+        }
+      },
+      "three_state": {
+        "verdict": "confirmed_dead",
+        "checks": 2,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 404,
+            "final_url": "https://httpbingo.org/status/404",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 404",
+            "elapsed_ms": 1060
+          },
+          {
+            "method": "GET",
+            "used_range_header": true,
+            "status": 404,
+            "final_url": "https://httpbingo.org/status/404",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 404",
+            "elapsed_ms": 2348
+          },
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 404,
+            "final_url": "https://httpbingo.org/status/404",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 404",
+            "elapsed_ms": 913
+          },
+          {
+            "method": "GET",
+            "used_range_header": true,
+            "status": 404,
+            "final_url": "https://httpbingo.org/status/404",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 404",
+            "elapsed_ms": 1031
+          }
+        ]
+      }
+    },
+    {
+      "id": "dead_httpbingo_410",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 410 Gone test endpoint",
+      "url": "https://httpbingo.org/status/410",
+      "naive_head": {
+        "verdict": "broken",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 410,
+          "final_url": "https://httpbingo.org/status/410",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "HTTP 410",
+          "elapsed_ms": 919
+        }
+      },
+      "three_state": {
+        "verdict": "confirmed_dead",
+        "checks": 2,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 410,
+            "final_url": "https://httpbingo.org/status/410",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 410",
+            "elapsed_ms": 872
+          },
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 410,
+            "final_url": "https://httpbingo.org/status/410",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 410",
+            "elapsed_ms": 904
+          }
+        ]
+      }
+    },
+    {
+      "id": "dead_github_404",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent GitHub organization/repo returning HTTP 404",
+      "url": "https://github.com/nonexistent-benchmark-org-404/nonexistent-repo-404",
+      "naive_head": {
+        "verdict": "broken",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 404,
+          "final_url": "https://github.com/nonexistent-benchmark-org-404/nonexistent-repo-404",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "HTTP 404",
+          "elapsed_ms": 960
+        }
+      },
+      "three_state": {
+        "verdict": "confirmed_dead",
+        "checks": 2,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 404,
+            "final_url": "https://github.com/nonexistent-benchmark-org-404/nonexistent-repo-404",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 404",
+            "elapsed_ms": 869
+          },
+          {
+            "method": "GET",
+            "used_range_header": true,
+            "status": 404,
+            "final_url": "https://github.com/nonexistent-benchmark-org-404/nonexistent-repo-404",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 404",
+            "elapsed_ms": 929
+          },
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 404,
+            "final_url": "https://github.com/nonexistent-benchmark-org-404/nonexistent-repo-404",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 404",
+            "elapsed_ms": 871
+          },
+          {
+            "method": "GET",
+            "used_range_header": true,
+            "status": 404,
+            "final_url": "https://github.com/nonexistent-benchmark-org-404/nonexistent-repo-404",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 404",
+            "elapsed_ms": 787
+          }
+        ]
+      }
+    },
+    {
+      "id": "dead_linkgauge_404",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent route on maintainer domain returning HTTP 404",
+      "url": "https://linkgauge.onesmallif.com/nonexistent-benchmark-404",
+      "naive_head": {
+        "verdict": "broken",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": 404,
+          "final_url": "https://linkgauge.onesmallif.com/nonexistent-benchmark-404",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "",
+          "error": "HTTP 404",
+          "elapsed_ms": 812
+        }
+      },
+      "three_state": {
+        "verdict": "confirmed_dead",
+        "checks": 2,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 404,
+            "final_url": "https://linkgauge.onesmallif.com/nonexistent-benchmark-404",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 404",
+            "elapsed_ms": 841
+          },
+          {
+            "method": "GET",
+            "used_range_header": true,
+            "status": 404,
+            "final_url": "https://linkgauge.onesmallif.com/nonexistent-benchmark-404",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 404",
+            "elapsed_ms": 846
+          },
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": 404,
+            "final_url": "https://linkgauge.onesmallif.com/nonexistent-benchmark-404",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 404",
+            "elapsed_ms": 871
+          },
+          {
+            "method": "GET",
+            "used_range_header": true,
+            "status": 404,
+            "final_url": "https://linkgauge.onesmallif.com/nonexistent-benchmark-404",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "",
+            "error": "HTTP 404",
+            "elapsed_ms": 802
+          }
+        ]
+      }
+    },
+    {
+      "id": "dead_nxdomain",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "RFC 2606 reserved .invalid TLD guaranteed NXDOMAIN",
+      "url": "https://nonexistent-benchmark-host-404.invalid/",
+      "naive_head": {
+        "verdict": "broken",
+        "probe": {
+          "method": "HEAD",
+          "used_range_header": false,
+          "status": null,
+          "final_url": "https://nonexistent-benchmark-host-404.invalid/",
+          "redirect_count": 0,
+          "cf_mitigated": "",
+          "error_kind": "nxdomain",
+          "error": "gaierror(8): [Errno 8] nodename nor servname provided, or not known",
+          "elapsed_ms": 8
+        }
+      },
+      "three_state": {
+        "verdict": "confirmed_dead",
+        "checks": 2,
+        "probes": [
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": null,
+            "final_url": "https://nonexistent-benchmark-host-404.invalid/",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "nxdomain",
+            "error": "gaierror(8): [Errno 8] nodename nor servname provided, or not known",
+            "elapsed_ms": 7
+          },
+          {
+            "method": "HEAD",
+            "used_range_header": false,
+            "status": null,
+            "final_url": "https://nonexistent-benchmark-host-404.invalid/",
+            "redirect_count": 0,
+            "cf_mitigated": "",
+            "error_kind": "nxdomain",
+            "error": "gaierror(8): [Errno 8] nodename nor servname provided, or not known",
+            "elapsed_ms": 6
+          }
+        ]
+      }
+    }
+  ]
+}
