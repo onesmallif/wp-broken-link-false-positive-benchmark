@@ -1,0 +1,1415 @@
+{
+  "name": "wp-broken-link-false-positive-benchmark-v2.0",
+  "version": "2.0.0",
+  "description": "Curated 200-URL reproducible benchmark corpus across 6 explicit categories: 40 WAF/bot-walled live pages, 20 HEAD-restricted/retail live pages, 70 standard open live pages, 20 canonical HTTP/HTTPS redirect live pages, 30 deterministic durable dead controls (404/410/NXDOMAIN), and 20 deterministic temporary error controls (500/502/503/504/408). Intentionally structured to stress-test link-checking triage algorithms rather than model a random web sample.",
+  "category_targets": {
+    "waf_bot_wall_live": 40,
+    "head_restricted_live": 20,
+    "live_standard": 70,
+    "live_redirect": 20,
+    "confirmed_dead": 30,
+    "temporary_5xx_408": 20
+  },
+  "urls": [
+    {
+      "id": "waf_01_linkedin_learning",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public LinkedIn Learning landing page (bot/WAF protected)",
+      "url": "https://www.linkedin.com/learning/"
+    },
+    {
+      "id": "waf_02_linkedin_wordpress",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public LinkedIn organization page for WordPress (bot/WAF protected)",
+      "url": "https://www.linkedin.com/company/wordpress/"
+    },
+    {
+      "id": "waf_03_g2_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public G2 homepage (edge WAF protected)",
+      "url": "https://www.g2.com/"
+    },
+    {
+      "id": "waf_04_g2_seo",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public G2 SEO software category page (edge WAF protected)",
+      "url": "https://www.g2.com/categories/seo"
+    },
+    {
+      "id": "waf_05_indeed_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Indeed homepage (Cloudflare WAF protected)",
+      "url": "https://www.indeed.com/"
+    },
+    {
+      "id": "waf_06_indeed_career_advice",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Indeed Career Advice portal (Cloudflare WAF protected)",
+      "url": "https://www.indeed.com/career-advice"
+    },
+    {
+      "id": "waf_07_glassdoor_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Glassdoor homepage (Cloudflare WAF protected)",
+      "url": "https://www.glassdoor.com/"
+    },
+    {
+      "id": "waf_08_glassdoor_community",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Glassdoor Community portal (Cloudflare WAF protected)",
+      "url": "https://www.glassdoor.com/Community/index.htm"
+    },
+    {
+      "id": "waf_09_reddit_wordpress",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public r/Wordpress subreddit (bot wall on anonymous automated probes)",
+      "url": "https://www.reddit.com/r/Wordpress/"
+    },
+    {
+      "id": "waf_10_reddit_seo",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public r/SEO subreddit (bot wall on anonymous automated probes)",
+      "url": "https://www.reddit.com/r/SEO/"
+    },
+    {
+      "id": "waf_11_medium_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Medium homepage (Cloudflare challenge)",
+      "url": "https://medium.com/"
+    },
+    {
+      "id": "waf_12_medium_wordpress",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Medium WordPress tag page (Cloudflare challenge)",
+      "url": "https://medium.com/tag/wordpress"
+    },
+    {
+      "id": "waf_13_capterra_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Capterra homepage (WAF protected)",
+      "url": "https://www.capterra.com/"
+    },
+    {
+      "id": "waf_14_capterra_seo",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Capterra SEO software directory (WAF protected)",
+      "url": "https://www.capterra.com/seo-software/"
+    },
+    {
+      "id": "waf_15_trustpilot_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Trustpilot homepage (Cloudflare WAF protected)",
+      "url": "https://www.trustpilot.com/"
+    },
+    {
+      "id": "waf_16_trustpilot_categories",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Trustpilot categories directory (Cloudflare WAF protected)",
+      "url": "https://www.trustpilot.com/categories"
+    },
+    {
+      "id": "waf_17_crunchbase_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Crunchbase homepage (Cloudflare WAF protected)",
+      "url": "https://www.crunchbase.com/"
+    },
+    {
+      "id": "waf_18_crunchbase_discover",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Crunchbase company discovery page (Cloudflare WAF protected)",
+      "url": "https://www.crunchbase.com/discover/organization.companies"
+    },
+    {
+      "id": "waf_19_substack_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Substack homepage (Cloudflare protected)",
+      "url": "https://substack.com/"
+    },
+    {
+      "id": "waf_20_substack_tech",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Substack Technology browse page (Cloudflare protected)",
+      "url": "https://substack.com/browse/technology"
+    },
+    {
+      "id": "waf_21_yelp_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Yelp homepage (DataDome/WAF protected)",
+      "url": "https://www.yelp.com/"
+    },
+    {
+      "id": "waf_22_yelp_sf",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Yelp San Francisco directory (DataDome/WAF protected)",
+      "url": "https://www.yelp.com/sf"
+    },
+    {
+      "id": "waf_23_tripadvisor_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public TripAdvisor homepage (DataDome protected)",
+      "url": "https://www.tripadvisor.com/"
+    },
+    {
+      "id": "waf_24_tripadvisor_sf",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public TripAdvisor San Francisco guide (DataDome protected)",
+      "url": "https://www.tripadvisor.com/Tourism-g60713-San_Francisco_California-Vacations.html"
+    },
+    {
+      "id": "waf_25_stackoverflow_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Stack Overflow homepage (Cloudflare protected)",
+      "url": "https://stackoverflow.com/"
+    },
+    {
+      "id": "waf_26_stackoverflow_wp",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Stack Overflow WordPress tag page (Cloudflare protected)",
+      "url": "https://stackoverflow.com/questions/tagged/wordpress"
+    },
+    {
+      "id": "waf_27_quora_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Quora homepage (bot/WAF protected)",
+      "url": "https://www.quora.com/"
+    },
+    {
+      "id": "waf_28_cloudflare_blog",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Cloudflare corporate blog (Cloudflare edge protected)",
+      "url": "https://blog.cloudflare.com/"
+    },
+    {
+      "id": "waf_29_cloudflare_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Cloudflare homepage (Cloudflare edge protected)",
+      "url": "https://www.cloudflare.com/"
+    },
+    {
+      "id": "waf_30_zillow_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Zillow homepage (PerimeterX/WAF protected)",
+      "url": "https://www.zillow.com/"
+    },
+    {
+      "id": "waf_31_realtor_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Realtor.com homepage (Akamai/WAF protected)",
+      "url": "https://www.realtor.com/"
+    },
+    {
+      "id": "waf_32_bloomberg_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Bloomberg homepage (Akamai/PerimeterX protected)",
+      "url": "https://www.bloomberg.com/"
+    },
+    {
+      "id": "waf_33_wsj_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Wall Street Journal homepage (DataDome protected)",
+      "url": "https://www.wsj.com/"
+    },
+    {
+      "id": "waf_34_nytimes_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public New York Times homepage (DataDome/Fastly protected)",
+      "url": "https://www.nytimes.com/"
+    },
+    {
+      "id": "waf_35_reuters_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Reuters homepage (DataDome protected)",
+      "url": "https://www.reuters.com/"
+    },
+    {
+      "id": "waf_36_forbes_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Forbes homepage (WAF protected)",
+      "url": "https://www.forbes.com/"
+    },
+    {
+      "id": "waf_37_udemy_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Udemy homepage (Cloudflare WAF protected)",
+      "url": "https://www.udemy.com/"
+    },
+    {
+      "id": "waf_38_fiverr_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Fiverr homepage (PerimeterX protected)",
+      "url": "https://www.fiverr.com/"
+    },
+    {
+      "id": "waf_39_upwork_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Upwork homepage (Cloudflare WAF protected)",
+      "url": "https://www.upwork.com/"
+    },
+    {
+      "id": "waf_40_ticketmaster_home",
+      "category": "waf_bot_wall_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Ticketmaster homepage (Akamai WAF protected)",
+      "url": "https://www.ticketmaster.com/"
+    },
+    {
+      "id": "head_01_amazon_product",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon US product page (rejects HEAD with 405, serves Range GET 200)",
+      "url": "https://www.amazon.com/dp/B09G9FPHY6"
+    },
+    {
+      "id": "head_02_amazon_help",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon US customer help page (rejects HEAD with 405, serves Range GET 200)",
+      "url": "https://www.amazon.com/gp/help/customer/display.html"
+    },
+    {
+      "id": "head_03_amazon_bestsellers",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon US Best Sellers portal (HEAD restricted retail page)",
+      "url": "https://www.amazon.com/gp/bestsellers/"
+    },
+    {
+      "id": "head_04_amazon_new_releases",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon US New Releases portal (HEAD restricted retail page)",
+      "url": "https://www.amazon.com/gp/new-releases/"
+    },
+    {
+      "id": "head_05_amazon_movers",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon US Movers and Shakers portal (HEAD restricted retail page)",
+      "url": "https://www.amazon.com/gp/movers-and-shakers/"
+    },
+    {
+      "id": "head_06_amazon_goldbox",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon US Today's Deals page (HEAD restricted retail page)",
+      "url": "https://www.amazon.com/gp/goldbox"
+    },
+    {
+      "id": "head_07_amazon_es_help",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon ES customer help page (rejects HEAD with 405, serves Range GET 200)",
+      "url": "https://www.amazon.es/gp/help/customer/display.html"
+    },
+    {
+      "id": "head_08_amazon_uk_help",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon UK customer help page (HEAD restricted retail page)",
+      "url": "https://www.amazon.co.uk/gp/help/customer/display.html"
+    },
+    {
+      "id": "head_09_amazon_uk_bestsellers",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon UK Best Sellers portal (HEAD restricted retail page)",
+      "url": "https://www.amazon.co.uk/gp/bestsellers/"
+    },
+    {
+      "id": "head_10_amazon_de_help",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon DE customer help page (HEAD restricted retail page)",
+      "url": "https://www.amazon.de/gp/help/customer/display.html"
+    },
+    {
+      "id": "head_11_amazon_de_bestsellers",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon DE Best Sellers portal (HEAD restricted retail page)",
+      "url": "https://www.amazon.de/gp/bestsellers/"
+    },
+    {
+      "id": "head_12_amazon_ca_help",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon CA customer help page (HEAD restricted retail page)",
+      "url": "https://www.amazon.ca/gp/help/customer/display.html"
+    },
+    {
+      "id": "head_13_amazon_ca_bestsellers",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon CA Best Sellers portal (HEAD restricted retail page)",
+      "url": "https://www.amazon.ca/gp/bestsellers/"
+    },
+    {
+      "id": "head_14_amazon_jp_help",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon JP customer help page (HEAD restricted retail page)",
+      "url": "https://www.amazon.co.jp/gp/help/customer/display.html"
+    },
+    {
+      "id": "head_15_amazon_fr_help",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon FR customer help page (HEAD restricted retail page)",
+      "url": "https://www.amazon.fr/gp/help/customer/display.html"
+    },
+    {
+      "id": "head_16_amazon_au_help",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon AU customer help page (rejects HEAD with 405, serves Range GET 200)",
+      "url": "https://www.amazon.com.au/gp/help/customer/display.html"
+    },
+    {
+      "id": "head_17_etsy_home",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Etsy retail marketplace homepage",
+      "url": "https://www.etsy.com/"
+    },
+    {
+      "id": "head_18_walmart_home",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Walmart retail homepage",
+      "url": "https://www.walmart.com/"
+    },
+    {
+      "id": "head_19_target_home",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Target retail homepage",
+      "url": "https://www.target.com/"
+    },
+    {
+      "id": "head_20_amazon_it_help",
+      "category": "head_restricted_live",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Amazon IT customer help page (rejects HEAD with 405, serves Range GET 200)",
+      "url": "https://www.amazon.it/gp/help/customer/display.html"
+    },
+    {
+      "id": "live_01_wporg_home",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public WordPress.org homepage",
+      "url": "https://wordpress.org/"
+    },
+    {
+      "id": "live_02_wporg_linkgauge",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public WordPress.org LinkGauge plugin page",
+      "url": "https://wordpress.org/plugins/linkgauge/"
+    },
+    {
+      "id": "live_03_wporg_download",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public WordPress.org download page",
+      "url": "https://wordpress.org/download/"
+    },
+    {
+      "id": "live_04_wporg_docs",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public WordPress.org documentation portal",
+      "url": "https://wordpress.org/documentation/"
+    },
+    {
+      "id": "live_05_wporg_dev",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public WordPress Developer Resources portal",
+      "url": "https://developer.wordpress.org/"
+    },
+    {
+      "id": "live_06_linkgauge_site",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public LinkGauge documentation website",
+      "url": "https://linkgauge.onesmallif.com/"
+    },
+    {
+      "id": "live_07_wporg_about",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public WordPress.org About page",
+      "url": "https://wordpress.org/about/"
+    },
+    {
+      "id": "live_08_github_wordpress",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public GitHub WordPress repository",
+      "url": "https://github.com/WordPress/WordPress"
+    },
+    {
+      "id": "live_09_github_cpython",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public GitHub CPython repository",
+      "url": "https://github.com/python/cpython"
+    },
+    {
+      "id": "live_10_github_linux",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public GitHub Linux kernel repository",
+      "url": "https://github.com/torvalds/linux"
+    },
+    {
+      "id": "live_11_github_git",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public GitHub Git repository",
+      "url": "https://github.com/git/git"
+    },
+    {
+      "id": "live_12_github_php",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public GitHub PHP source repository",
+      "url": "https://github.com/php/php-src"
+    },
+    {
+      "id": "live_13_wiki_http404",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Wikipedia HTTP 404 article",
+      "url": "https://en.wikipedia.org/wiki/HTTP_404"
+    },
+    {
+      "id": "live_14_wiki_status_codes",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Wikipedia HTTP status codes list",
+      "url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes"
+    },
+    {
+      "id": "live_15_wiki_wordpress",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Wikipedia WordPress article",
+      "url": "https://en.wikipedia.org/wiki/WordPress"
+    },
+    {
+      "id": "live_16_wiki_link_rot",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Wikipedia Link rot article",
+      "url": "https://en.wikipedia.org/wiki/Link_rot"
+    },
+    {
+      "id": "live_17_wiki_waf",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Wikipedia Web application firewall article",
+      "url": "https://en.wikipedia.org/wiki/Web_application_firewall"
+    },
+    {
+      "id": "live_18_mdn_http_status",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public MDN HTTP status reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404"
+    },
+    {
+      "id": "live_19_mdn_http_head",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public MDN HTTP HEAD method reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/HEAD"
+    },
+    {
+      "id": "live_20_mdn_http_range",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public MDN HTTP Range header reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Range"
+    },
+    {
+      "id": "live_21_mdn_html",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public MDN HTML documentation",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+    },
+    {
+      "id": "live_22_mdn_js",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public MDN JavaScript documentation",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+    },
+    {
+      "id": "live_23_w3c_home",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public W3C homepage",
+      "url": "https://www.w3.org/"
+    },
+    {
+      "id": "live_24_w3c_standards",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public W3C Standards portal",
+      "url": "https://www.w3.org/standards/"
+    },
+    {
+      "id": "live_25_w3c_tr",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public W3C Technical Reports directory",
+      "url": "https://www.w3.org/TR/"
+    },
+    {
+      "id": "live_26_w3c_wai",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public W3C Web Accessibility Initiative portal",
+      "url": "https://www.w3.org/WAI/"
+    },
+    {
+      "id": "live_27_php_home",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public PHP.net homepage",
+      "url": "https://www.php.net/"
+    },
+    {
+      "id": "live_28_php_docs",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public PHP.net documentation index",
+      "url": "https://www.php.net/docs.php"
+    },
+    {
+      "id": "live_29_php_manual",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public PHP.net English manual",
+      "url": "https://www.php.net/manual/en/"
+    },
+    {
+      "id": "live_30_php_versions",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public PHP.net supported versions table",
+      "url": "https://www.php.net/supported-versions.php"
+    },
+    {
+      "id": "live_31_cf_docs_home",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Cloudflare Developer Docs homepage",
+      "url": "https://developers.cloudflare.com/"
+    },
+    {
+      "id": "live_32_cf_docs_waf",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Cloudflare WAF documentation",
+      "url": "https://developers.cloudflare.com/waf/"
+    },
+    {
+      "id": "live_33_cf_docs_workers",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Cloudflare Workers documentation",
+      "url": "https://developers.cloudflare.com/workers/"
+    },
+    {
+      "id": "live_34_cf_docs_dns",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Cloudflare DNS documentation",
+      "url": "https://developers.cloudflare.com/dns/"
+    },
+    {
+      "id": "live_35_stripe_docs",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Stripe documentation homepage",
+      "url": "https://docs.stripe.com/"
+    },
+    {
+      "id": "live_36_stripe_api",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Stripe API reference",
+      "url": "https://docs.stripe.com/api"
+    },
+    {
+      "id": "live_37_stripe_webhooks",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Stripe webhooks documentation",
+      "url": "https://docs.stripe.com/webhooks"
+    },
+    {
+      "id": "live_38_gdev_home",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Google for Developers homepage",
+      "url": "https://developers.google.com/"
+    },
+    {
+      "id": "live_39_gdev_search",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Google Search Central documentation",
+      "url": "https://developers.google.com/search/docs"
+    },
+    {
+      "id": "live_40_gdev_http_errors",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Google Search Central HTTP/network errors guide",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/http-network-errors"
+    },
+    {
+      "id": "live_41_web_dev",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public web.dev engineering portal",
+      "url": "https://web.dev/"
+    },
+    {
+      "id": "live_42_rfc_editor_home",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public IETF RFC Editor homepage",
+      "url": "https://www.rfc-editor.org/"
+    },
+    {
+      "id": "live_43_rfc_9110",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public RFC 9110 HTTP Semantics specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+    },
+    {
+      "id": "live_44_rfc_2606",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public RFC 2606 Reserved Top Level DNS Names specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc2606.html"
+    },
+    {
+      "id": "live_45_rfc_9111",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public RFC 9111 HTTP Caching specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html"
+    },
+    {
+      "id": "live_46_ietf_datatracker",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public IETF Datatracker portal",
+      "url": "https://datatracker.ietf.org/"
+    },
+    {
+      "id": "live_47_python_home",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Python.org homepage",
+      "url": "https://www.python.org/"
+    },
+    {
+      "id": "live_48_python_docs",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Python 3 official documentation",
+      "url": "https://docs.python.org/3/"
+    },
+    {
+      "id": "live_49_python_peps",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Python Enhancement Proposals index",
+      "url": "https://peps.python.org/"
+    },
+    {
+      "id": "live_50_pypi_home",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Python Package Index homepage",
+      "url": "https://pypi.org/"
+    },
+    {
+      "id": "live_51_go_dev",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Go programming language homepage",
+      "url": "https://go.dev/"
+    },
+    {
+      "id": "live_52_rust_lang",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Rust programming language homepage",
+      "url": "https://www.rust-lang.org/"
+    },
+    {
+      "id": "live_53_nodejs",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Node.js English homepage",
+      "url": "https://nodejs.org/en"
+    },
+    {
+      "id": "live_54_postgresql",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public PostgreSQL homepage",
+      "url": "https://www.postgresql.org/"
+    },
+    {
+      "id": "live_55_sqlite",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public SQLite homepage",
+      "url": "https://www.sqlite.org/index.html"
+    },
+    {
+      "id": "live_56_nginx",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public nginx.org homepage",
+      "url": "https://nginx.org/"
+    },
+    {
+      "id": "live_57_apache_httpd",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Apache HTTP Server homepage",
+      "url": "https://httpd.apache.org/"
+    },
+    {
+      "id": "live_58_kernel_org",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Linux Kernel Archives homepage",
+      "url": "https://www.kernel.org/"
+    },
+    {
+      "id": "live_59_debian",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Debian homepage",
+      "url": "https://www.debian.org/"
+    },
+    {
+      "id": "live_60_ubuntu",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Ubuntu homepage",
+      "url": "https://ubuntu.com/"
+    },
+    {
+      "id": "live_61_iana_home",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public IANA homepage",
+      "url": "https://www.iana.org/"
+    },
+    {
+      "id": "live_62_iana_http_codes",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public IANA HTTP Status Code Registry",
+      "url": "https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml"
+    },
+    {
+      "id": "live_63_mozilla_home",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Mozilla homepage",
+      "url": "https://www.mozilla.org/en-US/"
+    },
+    {
+      "id": "live_64_django_home",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Django web framework homepage",
+      "url": "https://www.djangoproject.com/"
+    },
+    {
+      "id": "live_65_curl_se",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public curl project homepage",
+      "url": "https://curl.se/"
+    },
+    {
+      "id": "live_66_git_scm",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Git SCM homepage",
+      "url": "https://git-scm.com/"
+    },
+    {
+      "id": "live_67_gnu_org",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public GNU Project homepage",
+      "url": "https://www.gnu.org/"
+    },
+    {
+      "id": "live_68_letsencrypt",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Let's Encrypt homepage",
+      "url": "https://letsencrypt.org/"
+    },
+    {
+      "id": "live_69_schema_org",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Schema.org homepage",
+      "url": "https://schema.org/"
+    },
+    {
+      "id": "live_70_sitemaps_org",
+      "category": "live_standard",
+      "ground_truth": "live",
+      "ground_truth_verification": "Public Sitemaps.org protocol homepage",
+      "url": "https://www.sitemaps.org/"
+    },
+    {
+      "id": "redir_01_wporg",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to wordpress.org",
+      "url": "http://wordpress.org/"
+    },
+    {
+      "id": "redir_02_github",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to github.com",
+      "url": "http://github.com/"
+    },
+    {
+      "id": "redir_03_wikipedia",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to en.wikipedia.org",
+      "url": "http://en.wikipedia.org/wiki/HTTP_404"
+    },
+    {
+      "id": "redir_04_w3c",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to www.w3.org",
+      "url": "http://www.w3.org/"
+    },
+    {
+      "id": "redir_05_php",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to www.php.net",
+      "url": "http://www.php.net/"
+    },
+    {
+      "id": "redir_06_python",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to www.python.org",
+      "url": "http://www.python.org/"
+    },
+    {
+      "id": "redir_07_python_docs",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to docs.python.org/3/",
+      "url": "http://docs.python.org/"
+    },
+    {
+      "id": "redir_08_mdn",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to developer.mozilla.org",
+      "url": "http://developer.mozilla.org/"
+    },
+    {
+      "id": "redir_09_cf_docs",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to developers.cloudflare.com",
+      "url": "http://developers.cloudflare.com/"
+    },
+    {
+      "id": "redir_10_gdev",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to developers.google.com",
+      "url": "http://developers.google.com/"
+    },
+    {
+      "id": "redir_11_rfc_editor",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to www.rfc-editor.org",
+      "url": "http://www.rfc-editor.org/"
+    },
+    {
+      "id": "redir_12_iana",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to www.iana.org",
+      "url": "http://www.iana.org/"
+    },
+    {
+      "id": "redir_13_postgresql",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to www.postgresql.org",
+      "url": "http://www.postgresql.org/"
+    },
+    {
+      "id": "redir_14_letsencrypt",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to letsencrypt.org",
+      "url": "http://letsencrypt.org/"
+    },
+    {
+      "id": "redir_15_git_scm",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to git-scm.com",
+      "url": "http://git-scm.com/"
+    },
+    {
+      "id": "redir_16_curl",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to curl.se",
+      "url": "http://curl.se/"
+    },
+    {
+      "id": "redir_17_go_dev",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to go.dev",
+      "url": "http://go.dev/"
+    },
+    {
+      "id": "redir_18_rust",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to www.rust-lang.org",
+      "url": "http://www.rust-lang.org/"
+    },
+    {
+      "id": "redir_19_pypi",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "HTTP->HTTPS canonical redirect to pypi.org",
+      "url": "http://pypi.org/"
+    },
+    {
+      "id": "redir_20_wikipedia_apex",
+      "category": "live_redirect",
+      "ground_truth": "live",
+      "ground_truth_verification": "Canonical HTTPS apex redirect wikipedia.org -> www.wikipedia.org",
+      "url": "https://wikipedia.org/"
+    },
+    {
+      "id": "dead_01_httpbingo_404_a",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 404 control endpoint",
+      "url": "https://httpbingo.org/status/404?case=1"
+    },
+    {
+      "id": "dead_02_httpbingo_404_b",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 404 control endpoint",
+      "url": "https://httpbingo.org/status/404?case=2"
+    },
+    {
+      "id": "dead_03_httpbingo_404_c",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 404 control endpoint",
+      "url": "https://httpbingo.org/status/404?case=3"
+    },
+    {
+      "id": "dead_04_httpbingo_410_a",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 410 Gone control endpoint",
+      "url": "https://httpbingo.org/status/410?case=1"
+    },
+    {
+      "id": "dead_05_httpbingo_410_b",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 410 Gone control endpoint",
+      "url": "https://httpbingo.org/status/410?case=2"
+    },
+    {
+      "id": "dead_06_httpbingo_410_c",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 410 Gone control endpoint",
+      "url": "https://httpbingo.org/status/410?case=3"
+    },
+    {
+      "id": "dead_07_postman_404_a",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 404 control endpoint (Postman Echo)",
+      "url": "https://postman-echo.com/status/404?case=1"
+    },
+    {
+      "id": "dead_08_postman_404_b",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 404 control endpoint (Postman Echo)",
+      "url": "https://postman-echo.com/status/404?case=2"
+    },
+    {
+      "id": "dead_09_postman_410_a",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 410 Gone control endpoint (Postman Echo)",
+      "url": "https://postman-echo.com/status/410?case=1"
+    },
+    {
+      "id": "dead_10_postman_410_b",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Deterministic HTTP 410 Gone control endpoint (Postman Echo)",
+      "url": "https://postman-echo.com/status/410?case=2"
+    },
+    {
+      "id": "dead_11_github_404_a",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent GitHub organization/repo returning HTTP 404",
+      "url": "https://github.com/nonexistent-benchmark-org-404/nonexistent-repo-v2-1"
+    },
+    {
+      "id": "dead_12_github_404_b",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent GitHub organization/repo returning HTTP 404",
+      "url": "https://github.com/nonexistent-benchmark-org-404/nonexistent-repo-v2-2"
+    },
+    {
+      "id": "dead_13_github_404_c",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent GitHub WordPress path returning HTTP 404",
+      "url": "https://github.com/WordPress/nonexistent-benchmark-path-v2-404"
+    },
+    {
+      "id": "dead_14_github_404_d",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent GitHub Python path returning HTTP 404",
+      "url": "https://github.com/python/nonexistent-benchmark-path-v2-404"
+    },
+    {
+      "id": "dead_15_wporg_404_a",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent WordPress.org theme slug returning HTTP 404",
+      "url": "https://wordpress.org/themes/nonexistent-benchmark-theme-v2-404-a/"
+    },
+    {
+      "id": "dead_16_wporg_404_b",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent WordPress.org page returning HTTP 404",
+      "url": "https://wordpress.org/nonexistent-benchmark-page-v2-404-b/"
+    },
+    {
+      "id": "dead_17_wporg_404_c",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent WordPress.org theme slug returning HTTP 404",
+      "url": "https://wordpress.org/themes/nonexistent-benchmark-theme-v2-404/"
+    },
+    {
+      "id": "dead_18_wporg_404_d",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent WordPress.org page returning HTTP 404",
+      "url": "https://wordpress.org/nonexistent-benchmark-page-v2-404/"
+    },
+    {
+      "id": "dead_19_linkgauge_404",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent route on maintainer domain returning HTTP 404",
+      "url": "https://linkgauge.onesmallif.com/nonexistent-benchmark-v2-404"
+    },
+    {
+      "id": "dead_20_wikipedia_404",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "Nonexistent Wikipedia article returning HTTP 404",
+      "url": "https://en.wikipedia.org/wiki/Nonexistent_Benchmark_Article_V2_404_Control"
+    },
+    {
+      "id": "dead_21_nxdomain_01",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "RFC 2606 reserved .invalid TLD guaranteed NXDOMAIN",
+      "url": "https://dead-control-01.benchmark.invalid/"
+    },
+    {
+      "id": "dead_22_nxdomain_02",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "RFC 2606 reserved .invalid TLD guaranteed NXDOMAIN",
+      "url": "https://dead-control-02.benchmark.invalid/"
+    },
+    {
+      "id": "dead_23_nxdomain_03",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "RFC 2606 reserved .invalid TLD guaranteed NXDOMAIN",
+      "url": "https://dead-control-03.benchmark.invalid/"
+    },
+    {
+      "id": "dead_24_nxdomain_04",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "RFC 2606 reserved .invalid TLD guaranteed NXDOMAIN",
+      "url": "https://dead-control-04.benchmark.invalid/"
+    },
+    {
+      "id": "dead_25_nxdomain_05",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "RFC 2606 reserved .invalid TLD guaranteed NXDOMAIN",
+      "url": "https://dead-control-05.benchmark.invalid/"
+    },
+    {
+      "id": "dead_26_nxdomain_06",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "RFC 2606 reserved .invalid TLD guaranteed NXDOMAIN",
+      "url": "https://dead-control-06.benchmark.invalid/"
+    },
+    {
+      "id": "dead_27_nxdomain_07",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "RFC 2606 reserved .invalid TLD guaranteed NXDOMAIN",
+      "url": "https://dead-control-07.benchmark.invalid/"
+    },
+    {
+      "id": "dead_28_nxdomain_08",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "RFC 2606 reserved .invalid TLD guaranteed NXDOMAIN",
+      "url": "https://dead-control-08.benchmark.invalid/"
+    },
+    {
+      "id": "dead_29_nxdomain_09",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "RFC 2606 reserved .invalid TLD guaranteed NXDOMAIN",
+      "url": "https://dead-control-09.benchmark.invalid/"
+    },
+    {
+      "id": "dead_30_nxdomain_10",
+      "category": "confirmed_dead",
+      "ground_truth": "dead",
+      "ground_truth_verification": "RFC 2606 reserved .invalid TLD guaranteed NXDOMAIN",
+      "url": "https://dead-control-10.benchmark.invalid/"
+    },
+    {
+      "id": "temp_01_httpbingo_500_a",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 500 transient server error control",
+      "url": "https://httpbingo.org/status/500?case=1"
+    },
+    {
+      "id": "temp_02_httpbingo_500_b",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 500 transient server error control",
+      "url": "https://httpbingo.org/status/500?case=2"
+    },
+    {
+      "id": "temp_03_httpbingo_502_a",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 502 Bad Gateway transient control",
+      "url": "https://httpbingo.org/status/502?case=1"
+    },
+    {
+      "id": "temp_04_httpbingo_502_b",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 502 Bad Gateway transient control",
+      "url": "https://httpbingo.org/status/502?case=2"
+    },
+    {
+      "id": "temp_05_httpbingo_503_a",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 503 Service Unavailable transient control",
+      "url": "https://httpbingo.org/status/503?case=1"
+    },
+    {
+      "id": "temp_06_httpbingo_503_b",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 503 Service Unavailable transient control",
+      "url": "https://httpbingo.org/status/503?case=2"
+    },
+    {
+      "id": "temp_07_httpbingo_504_a",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 504 Gateway Timeout transient control",
+      "url": "https://httpbingo.org/status/504?case=1"
+    },
+    {
+      "id": "temp_08_httpbingo_504_b",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 504 Gateway Timeout transient control",
+      "url": "https://httpbingo.org/status/504?case=2"
+    },
+    {
+      "id": "temp_09_httpbingo_408_a",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 408 Request Timeout transient control",
+      "url": "https://httpbingo.org/status/408?case=1"
+    },
+    {
+      "id": "temp_10_httpbingo_408_b",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 408 Request Timeout transient control",
+      "url": "https://httpbingo.org/status/408?case=2"
+    },
+    {
+      "id": "temp_11_postman_500_a",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 500 transient server error control (Postman Echo)",
+      "url": "https://postman-echo.com/status/500?case=1"
+    },
+    {
+      "id": "temp_12_postman_500_b",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 500 transient server error control (Postman Echo)",
+      "url": "https://postman-echo.com/status/500?case=2"
+    },
+    {
+      "id": "temp_13_postman_502_a",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 502 Bad Gateway transient control (Postman Echo)",
+      "url": "https://postman-echo.com/status/502?case=1"
+    },
+    {
+      "id": "temp_14_postman_502_b",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 502 Bad Gateway transient control (Postman Echo)",
+      "url": "https://postman-echo.com/status/502?case=2"
+    },
+    {
+      "id": "temp_15_postman_503_a",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 503 Service Unavailable transient control (Postman Echo)",
+      "url": "https://postman-echo.com/status/503?case=1"
+    },
+    {
+      "id": "temp_16_postman_503_b",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 503 Service Unavailable transient control (Postman Echo)",
+      "url": "https://postman-echo.com/status/503?case=2"
+    },
+    {
+      "id": "temp_17_postman_504_a",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 504 Gateway Timeout transient control (Postman Echo)",
+      "url": "https://postman-echo.com/status/504?case=1"
+    },
+    {
+      "id": "temp_18_postman_504_b",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 504 Gateway Timeout transient control (Postman Echo)",
+      "url": "https://postman-echo.com/status/504?case=2"
+    },
+    {
+      "id": "temp_19_postman_408_a",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 408 Request Timeout transient control (Postman Echo)",
+      "url": "https://postman-echo.com/status/408?case=1"
+    },
+    {
+      "id": "temp_20_postman_408_b",
+      "category": "temporary_5xx_408",
+      "ground_truth": "temporary_error",
+      "ground_truth_verification": "Deterministic HTTP 408 Request Timeout transient control (Postman Echo)",
+      "url": "https://postman-echo.com/status/408?case=2"
+    }
+  ]
+}

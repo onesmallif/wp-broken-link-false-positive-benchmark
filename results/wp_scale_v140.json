@@ -1,0 +1,76 @@
+{
+    "benchmark": "linkgauge-wp-local-scale-v1.4.0",
+    "measured_at": "2026-12-22T23:18:34Z",
+    "environment": {
+        "plugin_version": "1.4.0",
+        "wordpress": "7.2",
+        "php": "8.6.0",
+        "database": "13.1.2",
+        "os": "Darwin"
+    },
+    "notes": "Measured on local WordPress 7.2 + MariaDB with real LinkGauge v1.4.0 indexing, HTML mutation + Undo snapshot storage, and DB recording. Batch-15 timing isolates PHP classification + MariaDB write overhead excluding remote network latency; real remote scan wall time scales linearly with configured per-domain rate limit (1.5s/host) and 18s per-tick cron budget.",
+    "tiers": {
+        "links_1000": {
+            "posts": 200,
+            "unique_links_seeded": 1000,
+            "undo_snapshots_created": 100,
+            "index_wall_seconds": 1.019,
+            "index_links_per_second": 981.4,
+            "batch_15_db_record_ms": 7.22,
+            "undo_100_edits_seconds": 1.491,
+            "b7_preview_query_ms": 8.07,
+            "php_memory_after_index_mb": 40,
+            "php_peak_memory_mb": 40,
+            "mariadb_tables": {
+                "oslg_links": {
+                    "rows": 1000,
+                    "bytes": 540672,
+                    "size_mb": 0.516
+                },
+                "oslg_instances": {
+                    "rows": 1000,
+                    "bytes": 458752,
+                    "size_mb": 0.438
+                },
+                "oslg_undo_log": {
+                    "rows": 100,
+                    "bytes": 311296,
+                    "size_mb": 0.297
+                },
+                "total_bytes": 1310720,
+                "total_mb": 1.25
+            }
+        },
+        "links_10000": {
+            "posts": 1000,
+            "unique_links_seeded": 10000,
+            "undo_snapshots_created": 100,
+            "index_wall_seconds": 9.048,
+            "index_links_per_second": 1105.2,
+            "batch_15_db_record_ms": 5.26,
+            "undo_100_edits_seconds": 2.56,
+            "b7_preview_query_ms": 9.04,
+            "php_memory_after_index_mb": 44,
+            "php_peak_memory_mb": 44,
+            "mariadb_tables": {
+                "oslg_links": {
+                    "rows": 10000,
+                    "bytes": 6275072,
+                    "size_mb": 5.984
+                },
+                "oslg_instances": {
+                    "rows": 10000,
+                    "bytes": 3457024,
+                    "size_mb": 3.297
+                },
+                "oslg_undo_log": {
+                    "rows": 100,
+                    "bytes": 327680,
+                    "size_mb": 0.313
+                },
+                "total_bytes": 10059776,
+                "total_mb": 9.594
+            }
+        }
+    }
+}
